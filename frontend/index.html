@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Заявка</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Заявка</h1>
+    <p class="lead">Оставьте контакты и коротко опишите задачу. Ответ придёт выбранным способом связи.</p>
+
+    <form id="lead-form" novalidate>
+      <p id="form-error" class="form-error" hidden></p>
+
+      <div class="field">
+        <label for="name">Имя</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="200" required>
+        <p id="name-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+7 900 000-00-00">
+        <p id="phone-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Эл. почта</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="name@example.com">
+        <p class="hint">Нужен телефон или почта.</p>
+        <p id="email-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="company">Компания</label>
+        <input id="company" name="company" type="text" autocomplete="organization" maxlength="200">
+        <p id="company-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="business_info">О бизнесе и задаче</label>
+        <textarea id="business_info" name="business_info" rows="4" maxlength="2000" required></textarea>
+        <p id="business_info-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="budget">Бюджет</label>
+        <select id="budget" name="budget" required>
+          <option value="">Выберите</option>
+          <option>Не определён</option>
+          <option>До 50 000 ₽</option>
+          <option>50 000-150 000 ₽</option>
+          <option>150 000-500 000 ₽</option>
+          <option>500 000-1 500 000 ₽</option>
+          <option>Более 1 500 000 ₽</option>
+        </select>
+        <p id="budget-error" class="field-error" hidden></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>Удобный способ связи</legend>
+        <label class="choice"><input type="radio" name="contact_method" value="Телефон" required> Телефон</label>
+        <label class="choice"><input type="radio" name="contact_method" value="Эл. почта"> Эл. почта</label>
+        <label class="choice"><input type="radio" name="contact_method" value="Telegram"> Telegram</label>
+        <label class="choice"><input type="radio" name="contact_method" value="WhatsApp"> WhatsApp</label>
+        <p class="hint">Для мессенджера укажите имя пользователя в комментарии.</p>
+        <p id="contact_method-error" class="field-error" hidden></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="comment">Комментарий</label>
+        <textarea id="comment" name="comment" rows="3" maxlength="4000"></textarea>
+        <p id="comment-error" class="field-error" hidden></p>
+      </div>
+
+      <button type="submit" id="submit">Отправить заявку</button>
+    </form>
+
+    <section id="success" class="success" hidden>
+      <h2>Заявка сохранена</h2>
+      <p>С вами свяжутся выбранным способом.</p>
+      <button type="button" id="another">Отправить ещё одну</button>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
